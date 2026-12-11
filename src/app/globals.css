@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Palet: kertas hangat, tinta hampir hitam, satu aksen hijau hutan.
+ * Warna status dipakai seperlunya (hanya untuk Belum bayar / DP / Lunas / Batal).
+ */
+@theme {
+  --color-paper: #f6f3ee;
+  --color-surface: #fffdf9;
+  --color-sunken: #efeae2;
+  --color-line: #e2dbd0;
+  --color-line-strong: #cfc6b8;
+  --color-ink: #1d1c1a;
+  --color-ink-2: #4a4741;
+  --color-muted: #78736a;
+
+  --color-forest: #2c4a3b;
+  --color-forest-hover: #233d30;
+  --color-forest-soft: #e4ebe5;
+
+  --color-clay: #a3472a;
+  --color-clay-soft: #f6e5de;
+  --color-amber: #8a5a0f;
+  --color-amber-soft: #f6ebd5;
+  --color-moss: #3c6b45;
+  --color-moss-soft: #e3eedf;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------------
+ * Gerak: halus dan secukupnya. Semua dimatikan kalau pengguna
+ * memilih "kurangi gerakan" di perangkatnya.
+ * ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Muncul saat halaman dibuka; --d untuk jeda bertahap */
+  .enter {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  /* Foto utama: zoom-out pelan */
+  .settle {
+    animation: settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Transisi antar halaman dashboard */
+  .page-enter {
+    animation: fade-in 0.22s ease-out both;
+  }
+
+  /* Muncul saat di-scroll (browser yang mendukung scroll-driven animation) */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
+  /* Foto galeri sedikit membesar saat disorot (perangkat dengan mouse) */
+  @media (hover: hover) {
+    .zoom-on-hover img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-on-hover:hover img {
+      transform: scale(1.04);
+    }
   }
 }
 
+/* Tombol terasa "ditekan" */
+.press {
+  transition:
+    transform 0.12s ease-out,
+    background-color 0.15s,
+    color 0.15s;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Anchor tidak tertutup tepi atas saat smooth scroll */
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Angka uang & tanggal rata kolom */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kotak placeholder foto: arsir tipis supaya jelas ini slot foto, bukan desain final */
+.photo-slot {
+  background-color: #ddd5c8;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    rgb(255 255 255 / 0.22) 14px 15px
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+}
+
+/* Ruang untuk navigasi bawah di HP (termasuk notch/home indicator) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-flat {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
 }

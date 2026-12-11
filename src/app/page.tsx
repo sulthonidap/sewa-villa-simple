@@ -6,6 +6,8 @@ import { gallery, heroPhoto } from "@/lib/site";
 import { Photo } from "@/components/photo";
 import { buttonClass, cx } from "@/components/ui";
 import { IconMapPin, IconWhatsapp } from "@/components/icons";
+import Link from "next/link";
+import { Gallery } from "./gallery";
 
 export default function Home() {
   return (
@@ -105,19 +107,7 @@ async function Landing() {
 
       {/* Galeri: geser di HP, grid di layar lebar */}
       <section className="reveal mt-14" aria-label="Galeri foto">
-        <div className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-4 lg:grid-rows-[repeat(2,16rem)] lg:overflow-visible lg:px-8 lg:pb-0">
-          {gallery.slice(0, 5).map((p, i) => (
-            <div
-              key={i}
-              className={cx(
-                "zoom-on-hover aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-md sm:w-[45%] lg:aspect-auto lg:h-full lg:w-auto",
-                i === 0 && "lg:col-span-2 lg:row-span-2",
-              )}
-            >
-              <Photo photo={p} />
-            </div>
-          ))}
-        </div>
+        <Gallery photos={gallery} />
       </section>
 
       {/* Fasilitas */}
@@ -216,9 +206,17 @@ async function Landing() {
       </section>
 
       <footer className="mx-auto mt-14 flex max-w-6xl flex-col gap-1 border-t border-line px-5 py-8 text-[13px] text-muted sm:flex-row sm:justify-between lg:px-8">
-        <p>
-          © {today.slice(0, 4)} {s.villaName}
-        </p>
+        <div className="flex items-center gap-3">
+          <p>
+            © {today.slice(0, 4)} {s.villaName}
+          </p>
+          <Link
+            href="/login"
+            className="press inline-flex h-8 items-center rounded-md border border-line-strong px-3 text-[13px] text-ink-2 hover:bg-sunken hover:text-ink"
+          >
+            Login
+          </Link>
+        </div>
         {s.whatsapp && <p className="tnum">WhatsApp {s.whatsapp}</p>}
       </footer>
 

@@ -4,7 +4,7 @@ import { getBooking, getSettings } from "@/lib/data";
 import { fmtDate, fmtDateFull, rupiah, waLink } from "@/lib/format";
 import { statusLabel } from "@/lib/pricing";
 import { ButtonLink, Card, PageHeader, SectionTitle, StatusBadge, buttonClass } from "@/components/ui";
-import { IconEdit, IconPrinter } from "@/components/icons";
+import { IconDownload, IconEdit, IconPrinter } from "@/components/icons";
 import {
   BookingDangerZone,
   DeletePaymentButton,
@@ -59,12 +59,11 @@ export default async function BookingDetailPage({
         <Link href={invoicePath} target="_blank" className={buttonClass("primary")}>
           <IconPrinter size={18} /> Invoice
         </Link>
+        <a href={`${invoicePath}/pdf`} download className={buttonClass("secondary")}>
+          <IconDownload size={18} /> PDF
+        </a>
         <SendWhatsappButton phone={b.guestPhone} message={waMessage} invoicePath={invoicePath} />
-        <ButtonLink
-          href={`/dashboard/booking/${b.id}/edit`}
-          variant="ghost"
-          className="col-span-2 sm:col-span-1"
-        >
+        <ButtonLink href={`/dashboard/booking/${b.id}/edit`} variant="ghost">
           <IconEdit size={18} /> Edit booking
         </ButtonLink>
       </div>

@@ -39,6 +39,9 @@ export const IconPlus = (p: P) => (
 export const IconPrinter = (p: P) => (
   <Base {...p}><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="1.5" /><path d="M6 14h12v7H6z" /></Base>
 );
+export const IconDownload = (p: P) => (
+  <Base {...p}><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></Base>
+);
 export const IconWhatsapp = (p: P) => (
   <Base {...p}><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" /><path d="M9.2 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.6.3-1.4.5-2.2.2-2.2-.8-4-2.6-4.8-4.8-.3-.8-.1-1.6.2-2.2Z" /></Base>
 );

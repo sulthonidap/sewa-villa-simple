@@ -3,15 +3,15 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getBookingByCode, getSettings } from "@/lib/data";
 import { fmtDateFull, rupiah, todayWIB } from "@/lib/format";
-import { cx } from "@/components/ui";
+import { buttonClass, cx } from "@/components/ui";
+import { IconDownload } from "@/components/icons";
+import { invoiceLines, invoiceStamp, methodLabel } from "@/lib/invoice";
 import { PrintButton } from "./print-button";
 
 export const metadata: Metadata = {
   title: "Invoice",
   robots: { index: false, follow: false },
 };
-
-const methodLabel = { transfer: "Transfer", tunai: "Tunai", lainnya: "Lainnya" } as const;
 
 export default function InvoicePage({ params }: PageProps<"/invoice/[code]">) {
   return (
@@ -30,40 +30,25 @@ async function Invoice({ params }: { params: Promise<{ code: string }> }) {
 
   const t = b.totals;
   const nights = b.weekdayNights + b.weekendNights;
-  const cancelled = b.status === "batal";
-  const stamp = cancelled
-    ? { text: "Dibatalkan", cls: "text-muted border-muted" }
-    : t.status === "lunas"
-      ? { text: "Lunas", cls: "text-moss border-moss" }
-      : t.status === "dp"
-        ? { text: "DP diterima", cls: "text-amber border-amber" }
-        : { text: "Belum dibayar", cls: "text-clay border-clay" };
-
-  const lines: { label: string; detail?: string; amount: number }[] = [];
-  if (b.weekdayNights > 0)
-    lines.push({
-      label: "Sewa villa · weekday",
-      detail: `${b.weekdayNights} malam × ${rupiah(b.weekdayPrice)}`,
-      amount: b.weekdayNights * b.weekdayPrice,
-    });
-  if (b.weekendNights > 0)
-    lines.push({
-      label: "Sewa villa · weekend",
-      detail: `${b.weekendNights} malam × ${rupiah(b.weekendPrice)}`,
-      amount: b.weekendNights * b.weekendPrice,
-    });
-  for (const e of b.extras)
-    lines.push({
-      label: e.label,
-      detail: e.qty > 1 ? `${e.qty} × ${rupiah(e.price)}` : undefined,
-      amount: e.qty * e.price,
-    });
+  const stamp = invoiceStamp(b);
+  const stampCls = {
+    muted: "text-muted border-muted",
+    moss: "text-moss border-moss",
+    amber: "text-amber border-amber",
+    clay: "text-clay border-clay",
+  }[stamp.tone];
+  const lines = invoiceLines(b);
 
   return (
     <>
-      <div className="no-print mx-auto mb-4 flex max-w-[210mm] items-center justify-between gap-3">
-        <p className="text-sm text-muted">Invoice {b.invoiceNumber}</p>
-        <PrintButton />
+      <div className="no-print mx-auto mb-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3">
+        <p className="tnum text-sm text-muted">Invoice {b.invoiceNumber}</p>
+        <div className="flex gap-2">
+          <PrintButton />
+          <a href={`/invoice/${code}/pdf`} download className={buttonClass("primary")}>
+            <IconDownload size={18} /> Download PDF
+          </a>
+        </div>
       </div>
 
       <article className="print-flat mx-auto max-w-[210mm] rounded-lg border border-line bg-white px-5 py-7 text-[14px] leading-relaxed text-ink shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:px-12 sm:py-12">
@@ -109,7 +94,7 @@ async function Invoice({ params }: { params: Promise<{ code: string }> }) {
             <span
               className={cx(
                 "inline-block -rotate-3 rounded-sm border-2 px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em]",
-                stamp.cls,
+                stampCls,
               )}
             >
               {stamp.text}

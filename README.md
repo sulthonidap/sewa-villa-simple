@@ -21,6 +21,24 @@ npm run dev
 - Halaman villa: http://localhost:3000
 - Panel admin: http://localhost:3000/login (email & password dari `ADMIN_EMAIL` / `ADMIN_PASSWORD` di `.env`)
 
+## Deploy (Dokploy)
+
+1. **Database:** di project Dokploy → Create Service → Database → PostgreSQL. Setelah dibuat, salin **Internal Connection URL**.
+2. **Aplikasi:** Create Service → Application → sambungkan repo GitHub, branch `main`, Build Type **Dockerfile** (path `Dockerfile`).
+3. **Environment** aplikasi:
+   ```
+   DATABASE_URL=<Internal Connection URL dari langkah 1>
+   BETTER_AUTH_SECRET=<string acak min. 32 karakter>
+   BETTER_AUTH_URL=https://domain-kamu.com
+   ADMIN_NAME=Admin
+   ADMIN_EMAIL=email-admin@domain.com
+   ADMIN_PASSWORD=<password kuat>
+   ```
+4. **Domain:** tab Domains → isi domain, port `3000`, aktifkan HTTPS (Let's Encrypt).
+5. Deploy. Saat container start, migrasi tabel, pengaturan awal, dan akun admin dibuat otomatis (lihat `scripts/prestart.ts`). Aman diulang; data yang ada tidak ditimpa.
+
+Aktifkan **backup terjadwal** di halaman database Dokploy.
+
 ## Halaman
 
 | Route | Isi | Login |

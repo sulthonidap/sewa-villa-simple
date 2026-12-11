@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hasil bundle skrip prestart (dibuat di Docker build)
+/dist
+

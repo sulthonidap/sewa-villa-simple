@@ -66,6 +66,12 @@ export const IconExternal = (p: P) => (
 export const IconX = (p: P) => (
   <Base {...p}><path d="M6 6l12 12M18 6 6 18" /></Base>
 );
+export const IconEye = (p: P) => (
+  <Base {...p}><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" /><circle cx="12" cy="12" r="3" /></Base>
+);
+export const IconEyeOff = (p: P) => (
+  <Base {...p}><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.6 3.5M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9.4 9.4 0 0 0 5.4-1.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /><path d="m3 3 18 18" /></Base>
+);
 export const IconMapPin = (p: P) => (
   <Base {...p}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></Base>
 );
